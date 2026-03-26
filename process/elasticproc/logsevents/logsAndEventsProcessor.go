@@ -67,6 +67,7 @@ func checkArgsLogsAndEventsProcessor(args ArgsLogsAndEventsProcessor) error {
 func createEventsProcessors(args ArgsLogsAndEventsProcessor) []eventsProcessor {
 	nftsProc := newNFTsProcessor(args.PubKeyConverter, args.Marshalizer)
 	scDeploysProc := newSCDeploysProcessor(args.PubKeyConverter)
+	drwaProc := newDRWAEventsProcessor()
 	informativeProc := newInformativeLogsProcessor()
 	updateNFTProc := newNFTsPropertiesProcessor(args.PubKeyConverter, args.Marshalizer)
 	esdtPropProc := newEsdtPropertiesProcessor(args.PubKeyConverter)
@@ -75,6 +76,7 @@ func createEventsProcessors(args ArgsLogsAndEventsProcessor) []eventsProcessor {
 
 	eventsProcs := []eventsProcessor{
 		scDeploysProc,
+		drwaProc,
 		informativeProc,
 		updateNFTProc,
 		esdtPropProc,
